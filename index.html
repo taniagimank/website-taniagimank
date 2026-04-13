@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chord Gitar Raisya - Koleksi Lagu Terlengkap</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #2e1065; /* Deep Purple */
+            color: #fef08a; /* Soft Yellow */
+        }
+
+        .chord-text {
+            color: #fde047;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .patrick-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .glass-morphism {
+            background: rgba(88, 28, 135, 0.4);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 224, 71, 0.2);
+        }
+
+        .login-hidden { display: none; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Header & Nav -->
+    <nav class="p-4 glass-morphism sticky top-0 z-50 flex justify-between items-center px-8 border-b border-yellow-500/30">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-purple-900 font-bold text-xl">R</div>
+            <h1 class="text-xl font-bold tracking-wider text-yellow-400">CHORD<span class="text-white">RAISYA</span></h1>
+        </div>
+        <div class="flex gap-4">
+            <button onclick="toggleSection('home')" class="hover:text-white transition">Home</button>
+            <button onclick="showLoginModal()" id="adminBtn" class="bg-yellow-400 text-purple-900 px-4 py-1 rounded-full font-bold hover:bg-yellow-300 transition">Admin Login</button>
+            <button onclick="logout()" id="logoutBtn" class="hidden bg-red-500 text-white px-4 py-1 rounded-full font-bold">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home-hero" class="py-12 px-6 text-center relative overflow-hidden">
+        <!-- Patrick Decor -->
+        <div class="absolute -left-10 top-10 opacity-30 patrick-float hidden md:block">
+            <svg width="150" height="150" viewBox="0 0 200 200">
+                <path fill="#FF91A4" d="M100,20 L120,80 L180,90 L130,130 L150,190 L100,160 L50,190 L70,130 L20,90 L80,80 Z" />
+                <circle cx="85" cy="90" r="5" fill="black" />
+                <circle cx="115" cy="90" r="5" fill="black" />
+                <path d="M80,120 Q100,140 120,120" stroke="black" stroke-width="3" fill="none" />
+            </svg>
+        </div>
+
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4 text-white">Cari Chord <span class="text-yellow-400">Favoritmu!</span></h2>
+        <p class="text-purple-200 mb-8 max-w-2xl mx-auto">Koleksi 15+ lagu pilihan untuk kamu yang sedang belajar gitar atau sekadar ingin jamming santai.</p>
+        
+        <div class="max-w-xl mx-auto relative">
+            <input type="text" id="searchInput" onkeyup="searchSongs()" placeholder="Cari judul lagu atau penyanyi..." class="w-full p-4 rounded-xl bg-purple-800 border-2 border-yellow-500 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+            <i class="fas fa-search absolute right-4 top-5 text-yellow-400"></i>
+        </div>
+    </section>
+
+    <!-- Song List Section -->
+    <main id="main-content" class="container mx-auto px-6 pb-20">
+        <div id="song-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Songs will be injected here -->
+        </div>
+    </main>
+
+    <!-- Admin Dashboard Section (Hidden by Default) -->
+    <section id="admin-panel" class="hidden container mx-auto px-6 py-12">
+        <div class="glass-morphism p-8 rounded-3xl border-2 border-yellow-400">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold text-yellow-400">Dashboard Admin</h2>
+                <div class="bg-purple-900 p-4 rounded-xl text-center">
+                    <p class="text-xs text-purple-300 uppercase">Nomor Admin</p>
+                    <p id="adminID" class="text-2xl font-mono font-bold text-white tracking-widest">---</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-purple-700 p-6 rounded-2xl">
+                    <h3 class="font-bold mb-2">Total Lagu</h3>
+                    <p class="text-4xl font-bold">18</p>
+                </div>
+                <div class="bg-purple-700 p-6 rounded-2xl">
+                    <h3 class="font-bold mb-2">Visitor Hari Ini</h3>
+                    <p class="text-4xl font-bold">1,204</p>
+                </div>
+                <div class="bg-purple-700 p-6 rounded-2xl">
+                    <h3 class="font-bold mb-2">Status Server</h3>
+                    <p class="text-green-400 font-bold">Online</p>
+                </div>
+            </div>
+            <div class="mt-8 p-6 bg-purple-900/50 rounded-2xl border border-dashed border-yellow-500">
+                <p class="italic text-yellow-200">"Is mayonaise an instrument?" - Patrick Star</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-purple-900 border-2 border-yellow-400 p-8 rounded-2xl w-full max-w-md relative">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-yellow-400"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-6">
+                <div class="mx-auto mb-4 w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-shield text-purple-900 text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">Admin Login</h3>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="username" placeholder="Username" class="w-full p-3 rounded-lg bg-purple-800 border border-purple-600 focus:border-yellow-400 outline-none text-white">
+                <input type="password" id="password" placeholder="Password" class="w-full p-3 rounded-lg bg-purple-800 border border-purple-600 focus:border-yellow-400 outline-none text-white">
+                <button onclick="handleLogin()" class="w-full bg-yellow-400 text-purple-900 font-bold py-3 rounded-lg hover:bg-yellow-300 transition">MASUK</button>
+                <p id="loginError" class="text-red-400 text-sm text-center hidden">Username atau Password salah!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Song Detail Modal -->
+    <div id="songModal" class="fixed inset-0 bg-black/90 z-[100] hidden overflow-y-auto p-4 md:p-12">
+        <div class="max-w-4xl mx-auto bg-purple-900 border-t-4 border-yellow-400 rounded-2xl p-6 md:p-10 relative">
+            <button onclick="closeSongModal()" class="fixed top-8 right-8 text-yellow-400 text-3xl"><i class="fas fa-times-circle"></i></button>
+            <div id="songContent">
+                <!-- Content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-purple-950 py-10 text-center border-t border-yellow-500/20">
+        <div class="flex justify-center gap-6 mb-4">
+            <i class="fab fa-instagram text-2xl text-yellow-400 cursor-pointer"></i>
+            <i class="fab fa-youtube text-2xl text-yellow-400 cursor-pointer"></i>
+            <i class="fab fa-tiktok text-2xl text-yellow-400 cursor-pointer"></i>
+        </div>
+        <p class="text-purple-400 text-sm">&copy; 2024 Chord Raisya Saptania Dhana. All rights reserved.</p>
+        <div class="mt-4 flex justify-center items-center gap-2 opacity-50 text-xs">
+            <span>Made with</span> <i class="fas fa-heart text-pink-500"></i> <span>and many Patrick Star's dreams</span>
+        </div>
+    </footer>
+
+    <script>
+        const songs = [
+            { id: 1, title: "Sempurna", artist: "Andra & The Backbone", chords: "Intro : <span class='chord-text'>C G Am Em F C Dm G</span>\n\n<span class='chord-text'>C G Am</span>\nKau begitu sempurna\n<span class='chord-text'>Em F</span>\nDi mataku kau begitu indah\n<span class='chord-text'>C Dm G</span>\nKau membuat diriku akan slalu memujimu" },
+            { id: 2, title: "Akad", artist: "Payung Teduh", chords: "<span class='chord-text'>F G Em Am</span>\nBila nanti saatnya tlah tiba\n<span class='chord-text'>Dm G C</span>\nKuingin kau menjadi istriku\n<span class='chord-text'>F G Em Am</span>\nBerjalan bersamamu dalam terik dan hujan\n<span class='chord-text'>Dm G C</span>\nBerlarian kesana kemari dan tertawa" },
+            { id: 3, title: "Halu", artist: "Feby Putri", chords: "<span class='chord-text'>C F G C</span>\nSenyumanmu yang indah memalingkan duniaku\n<span class='chord-text'>Am Dm G C</span>\nTerbuai aku hilang di dalam relung hatimu" },
+            { id: 4, title: "Mungkin Nanti", artist: "Peterpan", chords: "<span class='chord-text'>C Em F C</span>\nSaatnya ku berkata mungkin nanti\n<span class='chord-text'>C Em F C</span>\nLupakanlah semua kenangan ini" },
+            { id: 5, title: "Laskar Pelangi", artist: "Nidji", chords: "<span class='chord-text'>A D A D</span>\nMimpi adalah kunci untuk kita menaklukkan dunia\n<span class='chord-text'>Bm E</span>\nBerlarilah tanpa lelah sampai engkau meraihnya" },
+            { id: 6, title: "Dan", artist: "Sheila On 7", chords: "<span class='chord-text'>C G F G</span>\nDan bila esok datang kembali seperti sedia kala\n<span class='chord-text'>C G F G</span>\nDimana kau bisa bercanda tawa" },
+            { id: 7, title: "Pelangi di Matamu", artist: "Jamrud", chords: "<span class='chord-text'>Asus A Asus A</span>\n30 menit kita beranjak\n<span class='chord-text'>D Dm A</span>\nTak terasa namun kau tahu" },
+            { id: 8, title: "Kopi Dangdut", artist: "Fahmi Shahab", chords: "<span class='chord-text'>Am</span>\nKala kupandang kerlip bintang\n<span class='chord-text'>Dm</span>\nNan jauh disana" },
+            { id: 9, title: "Separuh Aku", artist: "Noah", chords: "<span class='chord-text'>D Bm G D</span>\nDan terjadi lagi, kisah lama yang terulang kembali\n<span class='chord-text'>A G</span>\nKau yang tlah pergi" },
+            { id: 10, title: "Melukis Senja", artist: "Budi Doremi", chords: "<span class='chord-text'>F G Em Am</span>\nIzinkan ku lukis senja\n<span class='chord-text'>Dm G C</span>\nMengukir namamu di sana" },
+            { id: 11, title: "Hanya Rindu", artist: "Andmesh", chords: "<span class='chord-text'>Em C G D</span>\nKuingin saat ini engkau ada di sini\n<span class='chord-text'>Em C G D</span>\nTertawa bersamaku seperti dulu lagi" },
+            { id: 12, title: "Cinta Luar Biasa", artist: "Andmesh", chords: "<span class='chord-text'>C G Am Em</span>\nTerimalah lagu ini dari orang biasa\n<span class='chord-text'>F C Dm G</span>\nTapi cintaku padamu luar biasa" },
+            { id: 13, title: "Pupus", artist: "Dewa 19", chords: "<span class='chord-text'>G D Em C</span>\nBaru kusadari, cintaku bertepuk sebelah tangan\n<span class='chord-text'>G D Em C</span>\nKau buat remuk seluruh hatiku" },
+            { id: 14, title: "Pura Pura Lupa", artist: "Mahen", chords: "<span class='chord-text'>F G Em Am</span>\nJangan datang lagi ke hidupku\n<span class='chord-text'>Dm G C</span>\nAku sudah bahagia tanpa dirimu" },
+            { id: 15, title: "Surat Cinta Untuk Starla", artist: "Virgoun", chords: "<span class='chord-text'>F G C Am</span>\nKutuliskan kenangan tentang\n<span class='chord-text'>F G C</span>\nCaraku menemukan dirimu" },
+            { id: 16, title: "Celengan Rindu", artist: "Fiersa Besari", chords: "<span class='chord-text'>C G Am G</span>\nAku kesal dengan jarak\n<span class='chord-text'>F C Dm G</span>\nYang sering memisahkan kita" },
+            { id: 17, title: "Komang", artist: "Raim Laode", chords: "<span class='chord-text'>G D Em C</span>\nSebab kau terlalu indah dari sekedar kata\n<span class='chord-text'>G D Em C</span>\nDunia berhenti sejenak menikmati indahmu" },
+            { id: 18, title: "Rumah Ke Rumah", artist: "Hindia", chords: "<span class='chord-text'>C G Am F</span>\nMenyusun rencana, meraba-raba\n<span class='chord-text'>C G Am F</span>\nApa yang mungkin terjadi nanti" }
+        ];
+
+        function renderSongs(data) {
+            const grid = document.getElementById('song-grid');
+            grid.innerHTML = data.map(song => `
+                <div onclick="openSong(${song.id})" class="glass-morphism p-6 rounded-2xl hover:scale-105 transition-all cursor-pointer border-l-4 border-yellow-400 group">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold text-white group-hover:text-yellow-400 transition">${song.title}</h3>
+                            <p class="text-purple-300 text-sm">${song.artist}</p>
+                        </div>
+                        <div class="bg-yellow-400/10 p-2 rounded-lg">
+                            <i class="fas fa-guitar text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function searchSongs() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = songs.filter(s => 
+                s.title.toLowerCase().includes(query) || 
+                s.artist.toLowerCase().includes(query)
+            );
+            renderSongs(filtered);
+        }
+
+        function openSong(id) {
+            const song = songs.find(s => s.id === id);
+            const content = document.getElementById('songContent');
+            content.innerHTML = `
+                <h2 class="text-4xl font-extrabold text-yellow-400 mb-2">${song.title}</h2>
+                <p class="text-xl text-purple-200 mb-8">${song.artist}</p>
+                <div class="bg-purple-800 p-8 rounded-xl leading-relaxed whitespace-pre-wrap text-lg border border-purple-500 shadow-2xl">
+                    ${song.chords}
+                </div>
+                <div class="mt-8 flex items-center gap-4 bg-yellow-400/10 p-4 rounded-xl">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=patrick" class="w-12 h-12" alt="patrick icon">
+                    <p class="text-sm text-yellow-200 italic">"Penyetelan gitar yang bagus adalah kunci kebahagiaan." - Admin Raisya</p>
+                </div>
+            `;
+            document.getElementById('songModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSongModal() {
+            document.getElementById('songModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.getElementById('loginModal').classList.add('flex');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        function handleLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const error = document.getElementById('loginError');
+
+            if (u === "Raisya Saptania Dhana" && p === "tania gimank") {
+                localStorage.setItem('isLoggedIn', 'true');
+                loginSuccess();
+            } else {
+                error.classList.remove('hidden');
+                setTimeout(() => error.classList.add('hidden'), 3000);
+            }
+        }
+
+        function loginSuccess() {
+            closeLoginModal();
+            document.getElementById('adminBtn').classList.add('hidden');
+            document.getElementById('logoutBtn').classList.remove('hidden');
+            document.getElementById('home-hero').classList.add('hidden');
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('admin-panel').classList.remove('hidden');
+            
+            // Generate Random Admin Number
+            const randomID = "ADM-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('adminID').innerText = randomID;
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            location.reload();
+        }
+
+        function toggleSection(target) {
+            if(target === 'home') {
+                document.getElementById('admin-panel').classList.add('hidden');
+                document.getElementById('home-hero').classList.remove('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+            }
+        }
+
+        // Init
+        window.onload = () => {
+            renderSongs(songs);
+            if (localStorage.getItem('isLoggedIn') === 'true') {
+                loginSuccess();
+            }
+        };
+    </script>
+</body>
+</html>
